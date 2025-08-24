@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Countdown 🎉</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      color: #333;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+    #countdown {
+      font-size: 2em;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .heart {
+      font-size: 5em;
+      color: red;
+      animation: heartbeat 1s infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 1.8em;
+      color: #b30059;
+      font-weight: bold;
+      animation: glow 2s infinite, bounce 2s infinite;
+    }
+
+    /* glowing effect */
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px #ff4d88, 0 0 10px #ff1a66; }
+      50% { text-shadow: 0 0 20px #ff99c2, 0 0 30px #ff4da6; }
+      100% { text-shadow: 0 0 5px #ff4d88, 0 0 10px #ff1a66; }
+    }
+
+    /* bounce effect */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Countdown to My Love's Birthday 🎂</h1>
+  <div class="heart">❤️</div>
+  <div id="countdown"></div>
+  <div id="message">Xoshmaweyt es3aj gyan❤️❤️</div>
+
+  <script>
+    // Set the date
+    const birthday = new Date("Sep 4, 2025 00:00:00").getTime();
+
+    // Update every second
+    const timer = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = birthday - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+      if (distance < 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML = "🎉 Happy Birthday Love! 🎉";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
